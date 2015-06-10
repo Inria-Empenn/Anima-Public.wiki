@@ -1,0 +1,15 @@
+This part describes registration features in ANIMA. It, as of now, includes linear and non linear registration (of anatomical and DTI images), as well as EPI distortion correction and tools for applying series of transformations to images. 
+
+# Registration
+
+## Linear registration
+
+## Non linear anatomical registration
+
+## Non linear DTI registration
+
+## EPI distortion correction
+
+## Symmetry plane computation and constrained registration
+
+## Applying transformations or distortion correction
