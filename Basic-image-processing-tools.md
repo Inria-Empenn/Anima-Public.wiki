@@ -58,6 +58,15 @@ _animaImageSmoother_ simply applies Gaussian smoothing with a specific sigma val
 
 ## Image masking
 
+_animaMaskImage_ simply takes an image and a binary mask and applies the mask to the input image.
+
 ## Morphological operations
 
+_animaMorphologicalOperations_ computes usual morphological operations (erosion, dilation, opening, closure), with a specified radius expressed in millimeters. 
+
 ## Image thresholding
+
+_animaThrImage_ thresholds an image, using one or several thresholds. 
+
+**Example:**
+`animaThrImage -i Image.nii.gz -t 0.5 -u 1.5 -o BinaryImage.nii.gz` thresholds the input Image.nii.gz to keep only voxels whose values are between 0.5 and 1.5.
