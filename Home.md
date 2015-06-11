@@ -6,8 +6,8 @@ ANIMA provides a set of software tools contributed by and coming from the resear
 
 ## Documentation
 
-* Compiling ANIMA
-* Available tools in ANIMA
+* [Compiling ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Compiling-ANIMA)
+* [Available tools in ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Available-tools-in-ANIMA)
 
 ## License
 
