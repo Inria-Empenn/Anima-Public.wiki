@@ -6,7 +6,8 @@ ANIMA provides a set of software tools contributed by and coming from the resear
 
 ## Documentation
 
-Coming soon...
+* Compiling ANIMA
+* Available tools in ANIMA
 
 ## License
 
