@@ -4,9 +4,9 @@ ANIMA is multi-platform and will compile and run on the major platforms: Windows
 * [CMake](http://www.cmake.org) (>= 2.8.12) as a cross-platform Makefile generation software (we use its super-project ability to also download and compile its dependencies)
 * A compilation environment: Visual studio 2010 or higher on Windows, Xcode and developer tools on OSX, gcc/g++ or any other C++ compiler on Linux
 
-## Architecture and Dependencies
+## Code Architecture
 
-ANIMA follows a modular structure, organized in 6 main modules, each one associated to a folder on the main repository:
+ANIMA itself follows a modular structure, organized in 6 main modules, each one associated to a folder on the main repository:
 
 * Math-Tools. This package contains generic mathematical tools: statistical tests, statistical distributions, optimizers, spherical harmonics, ...
 * Filtering. This package contains image filters: smoothing, denoising, ...
@@ -15,7 +15,7 @@ ANIMA follows a modular structure, organized in 6 main modules, each one associa
 * Segmentation. segmentation tools
 * Quantitative MRI. Estimation of quantitative parameters from MRI, MR simulation
 
-Some of these packages are dependant on others (e.g. math-tools is the base to everything). You can choose to compile only a subset of these or all of them.
+Some of these modules are dependent on others (e.g. math-tools is the base to everything). If you know what you are doing, you can choose to compile only a subset of these.
 
 ## ANIMA: Compilation Instructions
 
