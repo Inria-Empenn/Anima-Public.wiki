@@ -22,8 +22,6 @@ DTI estimation is performed using two tools in ANIMA, implementing basic matrix-
 
 These tools implement Arsigny et al. log and exponential maps on tensors:
 
-[1] Vincent Arsigny, Pierre Fillard, Xavier Pennec, and Nicholas Ayache. _Log-Euclidean Metrics for Fast and Simple Calculus on Diffusion Tensors_. Magnetic Resonance in Medicine, 56(2):411-421, August 2006.
-
 `animaLogTensors` computes the log map of tensors. The -S option switches between the vector representation and matrix representation of the log (sqrt(2) scaling factor on non diagonal terms).
 
 `animaExpTensors` computes the exponential map of log-vectors. The -S option is the equivalent of the one in `animaLogTensors`: it divides non diagonal values by sqrt(2).
@@ -32,15 +30,9 @@ These tools implement Arsigny et al. log and exponential maps on tensors:
 
 In all ANIMA tools, the ODFs are represented in the real spherical harmonics basis proposed by Descoteaux et al. in [2]. Coefficients are stored in vector images as explained in that publication.
 
-[2] Descoteaux, M., Angelino, E., Fitzgibbons, S., Deriche, R. _Regularized, Fast, and Robust Analytical Q-Ball Imaging_. Magnetic Resonance in Medicine 58, 497–510, 2007.
-
 ### ODF estimation
 
 `animaODFEstimator` estimates ODFs at each voxel using one of two estimation methods: (1) Descoteaux et al. [2] with or without regularization, with or without ODF spherical deconvolution [3], and (2) Aganj et al. [4] providing naturally normalized ODFs at each voxel. The amount of ODF spherical deconvolution may be specified with the -s parameter, the estimation method with -R. 
-
-[3] Descoteaux M, Deriche R, Knösche TR, Anwander A. _Deterministic and probabilistic tractography based on complex fibre orientation distributions_. IEEE Transactions on Medical Imaging, 28(2):269-86, 2009.
-
-[4] Iman Aganj, Christophe Lenglet, Guillermo Sapiro, Essa Yacoub, Kamil Ugurbil, Noam Harel. _Reconstruction of the orientation distribution function in single‐and multiple‐shell q‐ball imaging within constant solid angle_. Magnetic Resonance in Medicine, 64(2):554-566, 2010.
 
 **Example:**
 `animaODFEstimator -i DWI.nii.gz -o ODF.nii.gz -g grads.bvec -k 6 -R` estimates ODFs of order 6 from DWI.nii.gz using Aganj et al. method.
@@ -61,10 +53,6 @@ Deterministic tractography algorithms are described in [5]. They implement FACT 
 
 `animaODFTractography` implements ODF based deterministic tractography, retaining secondary directions provided by ODF for future branching.
 
-[5] Nicolas Wiest-Daesslé, Olivier Commowick, Aymeric Stamm, Patrick Perez, Christian Barillot, Romuald Seizeur, Sylvain Prima. _Comparison of 3 Diffusion Models to Track the Hand Motor Fibers within the Corticospinal Tract Using Functional, Anatomical and Diffusion MRI_. MICCAI 2011 Workshop on Computational Diffusion MRI (CDMRI'11), pp 150-157, Sep 2011.
-
-[6] Susumu Mori, Barbara J. Crain, V. P. Chacko, Peter C. M. Van Zijl. _Three-dimensional tracking of axonal projections in the brain by magnetic resonance imaging_. Annals of Neurology, 45(2):265–269, 1999.
-
 ### Probabilistic tractography
 
 Probabilistic tractography tools implement for ODF and DTI our multi-modal particle filtering framework for probabilistic tractography [7]. It relies on the simultaneous propagation of particles and their filtering relative to previous directions and the current model. This method further implements clustering of the particles to retain multi-modality, i.e. branching fibers.
@@ -73,4 +61,12 @@ Probabilistic tractography tools implement for ODF and DTI our multi-modal parti
 
 `animaODFProbabilisticTractography` implements the filter for ODF tractography.
 
-[8] Aymeric Stamm, Olivier Commowick, Christian Barillot, Patrick Perez. _Adaptive Multi-modal Particle Filtering for Probabilistic White Matter Tractography_. Information Processing in Medical Imaging, pp 594-606, 2013.
+# References
+
+1. Vincent Arsigny, Pierre Fillard, Xavier Pennec, and Nicholas Ayache. _Log-Euclidean Metrics for Fast and Simple Calculus on Diffusion Tensors_. Magnetic Resonance in Medicine, 56(2):411-421, August 2006.
+2. Descoteaux, M., Angelino, E., Fitzgibbons, S., Deriche, R. _Regularized, Fast, and Robust Analytical Q-Ball Imaging_. Magnetic Resonance in Medicine 58, 497–510, 2007.
+3. Descoteaux M, Deriche R, Knösche TR, Anwander A. _Deterministic and probabilistic tractography based on complex fibre orientation distributions_. IEEE Transactions on Medical Imaging, 28(2):269-86, 2009.
+4. Iman Aganj, Christophe Lenglet, Guillermo Sapiro, Essa Yacoub, Kamil Ugurbil, Noam Harel. _Reconstruction of the orientation distribution function in single‐and multiple‐shell q‐ball imaging within constant solid angle_. Magnetic Resonance in Medicine, 64(2):554-566, 2010.
+5. Nicolas Wiest-Daesslé, Olivier Commowick, Aymeric Stamm, Patrick Perez, Christian Barillot, Romuald Seizeur, Sylvain Prima. _Comparison of 3 Diffusion Models to Track the Hand Motor Fibers within the Corticospinal Tract Using Functional, Anatomical and Diffusion MRI_. MICCAI 2011 Workshop on Computational Diffusion MRI (CDMRI'11), pp 150-157, Sep 2011.
+6. Susumu Mori, Barbara J. Crain, V. P. Chacko, Peter C. M. Van Zijl. _Three-dimensional tracking of axonal projections in the brain by magnetic resonance imaging_. Annals of Neurology, 45(2):265–269, 1999.
+7. Aymeric Stamm, Olivier Commowick, Christian Barillot, Patrick Perez. _Adaptive Multi-modal Particle Filtering for Probabilistic White Matter Tractography_. Information Processing in Medical Imaging, pp 594-606, 2013.
