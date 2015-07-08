@@ -16,10 +16,7 @@
 
 ## NL-Means Denoising
 
-NL-Means denoising is an implementation of the two papers from the team to denoise images corrupted by Gaussian [1] or Rician noise [2]: 
-
-1. Pierrick Coupé, Pierre Yger, Sylvain Prima, Pierre Hellier, Charles Kervrann, Christian Barillot. _An optimized blockwise nonlocal means denoising filter for 3-D magnetic resonance images_. IEEE Transactions on Medical Imaging. 27(4): 425-441. 2008.
-2. Nicolas Wiest-Daesslé, Sylvain Prima, Pierrick Coupé, Sean Patrick Morrissey, Christian Barillot. _Rician noise removal by non-Local Means filtering for low signal-to-noise ratio MRI: applications to DT-MRI_. 11th International Conference on Medical Image Computing and Computer-Assisted Intervention. Springer, 5242 (Pt 2), pp.171-179, 2008.
+NL-Means denoising is an implementation of the two papers from the team to denoise images corrupted by Gaussian [1] or Rician noise [2].
 
 ### NL-Means for scalar images
 
@@ -31,3 +28,8 @@ NL-Means denoising is an implementation of the two papers from the team to denoi
 ### NL-Means for images with a temporal dimension
 
 `animaNLMeansTemporal` works in the same way as _animaNLMeans_ except that it considers the last dimension of the input image as a temporal dimension and therefore processes each temporal volume independently (useful e.g. for DWI images).
+
+# References
+
+1. Pierrick Coupé, Pierre Yger, Sylvain Prima, Pierre Hellier, Charles Kervrann, Christian Barillot. _An optimized blockwise nonlocal means denoising filter for 3-D magnetic resonance images_. IEEE Transactions on Medical Imaging. 27(4): 425-441. 2008.
+2. Nicolas Wiest-Daesslé, Sylvain Prima, Pierrick Coupé, Sean Patrick Morrissey, Christian Barillot. _Rician noise removal by non-Local Means filtering for low signal-to-noise ratio MRI: applications to DT-MRI_. 11th International Conference on Medical Image Computing and Computer-Assisted Intervention. Springer, 5242 (Pt 2), pp.171-179, 2008.
