@@ -12,7 +12,10 @@ Patient to group comparison tools provides ways to compare a single patient imag
 
 ## Non local patient to group comparison
 
-Non-local patient to group comparison tools implement the method proposed in [2] for DTI images. These consist of three tools. The main one is `animaNLMeansPatientToGroupComparison` which performs the comparison itself by looking for patches around a given position, similarly to NL-Means denoising. It adds two options (-d and -D) to perform the average and standard deviation tests on the test image. Those two options require images as an input. **To be verified and continued...**
+Non-local patient to group comparison tools implement the method proposed in [2] for DTI images. These consist of three tools. The main one is `animaNLMeansPatientToGroupComparison` which performs the comparison itself by looking for patches around a given position, similarly to NL-Means denoising. It adds four options (-d, -D, --dbcovave, --dbcovstd) to perform the average and standard deviation tests on the test image. Those four options require images as an input. They are provided by two other tools: 
+
+- `animaLocalPatchMeanDistance` takes as an input the list of controls and provides two outputs: the one from -o is to be used for -d input of `animaNLMeansPatientToGroupComparison`, the one from -O is to be used for -D input of `animaNLMeansPatientToGroupComparison`)
+- `animaLocalPatchCovarianceDistance` takes as an input the list of controls and provides two outputs: the one from -o is to be used for --dbcovave input of `animaNLMeansPatientToGroupComparison`, the one from -O is to be used for --dbcovstd input of `animaNLMeansPatientToGroupComparison`)
 
 ## Multiple comparisons correction
 
