@@ -47,7 +47,7 @@ For a 4D image 4x4x4x4, the arguments `--xindex 1 --zindex 1 --zsize 2 --tindex 
 
 _animaDiceMeasure_ computes the Dice score between two labeled segmentations. For binary images, it computes the Dice or Jaccard scores. For multi-labeled images, it either outputs the individual label scores or the total overlap score as in Klein et al. [1] (-T option).
 
-[1] Klein, A, Andersson, J, Ardekani, BA, Ashburner, J, Avants, B, Chiang, M-C, Christensen, GE, Collins, DL, Gee, J, Hellier, P, Song, JH, Jenkinson, M, Lepage, C, Rueckert, D, Thompson, P, Vercauteren, T, Woods, RP, Mann, JJ, Parsey, RV. _Evaluation of 14 nonlinear deformation algorithms applied to human brain MRI registration. _NeuroImage_. 46(3): 786-802. 2009.
+[1] Klein, A, Andersson, J, Ardekani, BA, Ashburner, J, Avants, B, Chiang, M-C, Christensen, GE, Collins, DL, Gee, J, Hellier, P, Song, JH, Jenkinson, M, Lepage, C, Rueckert, D, Thompson, P, Vercauteren, T, Woods, RP, Mann, JJ, Parsey, RV. _Evaluation of 14 nonlinear deformation algorithms applied to human brain MRI registration_. NeuroImage. 46(3): 786-802. 2009.
 
 ## Image smoothing
 
