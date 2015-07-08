@@ -19,6 +19,7 @@ _animaNonCentralChiNoiseGenerator_ adds non-central Chi noise to a scalar image 
 NL-Means denoising is an implementation of the two papers from the team to denoise images corrupted by Gaussian [1] or Rician noise [2]: 
 
 [1] Pierrick Coupé, Pierre Yger, Sylvain Prima, Pierre Hellier, Charles Kervrann, Christian Barillot. _An optimized blockwise nonlocal means denoising filter for 3-D magnetic resonance images_. IEEE Transactions on Medical Imaging. 27(4): 425-441. 2008.
+
 [2] Nicolas Wiest-Daesslé, Sylvain Prima, Pierrick Coupé, Sean Patrick Morrissey, Christian Barillot. _Rician noise removal by non-Local Means filtering for low signal-to-noise ratio MRI: applications to DT-MRI_. 11th International Conference on Medical Image Computing and Computer-Assisted Intervention. Springer, 5242 (Pt 2), pp.171-179, 2008.
 
 ### NL-Means for scalar images
