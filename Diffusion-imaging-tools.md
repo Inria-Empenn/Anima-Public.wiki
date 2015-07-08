@@ -30,4 +30,23 @@ These tools implement Arsigny et al. log and exponential maps on tensors:
 
 ## ODF estimation and processing
 
+In all ANIMA tools, the ODFs are represented in the real spherical harmonics basis proposed by Descoteaux et al. in [2]. Coefficients are stored in vector images as explained in that publication.
+
+[2] Descoteaux, M., Angelino, E., Fitzgibbons, S., Deriche, R. _Regularized, Fast, and Robust Analytical Q-Ball Imaging_. Magnetic Resonance in Medicine 58, 497–510, 2007.
+
+### ODF estimation
+
+`animaODFEstimator` estimates ODFs at each voxel using one of two estimation methods: (1) Descoteaux et al. [2] with or without regularization, with or without ODF spherical deconvolution [3], and (2) Aganj et al. [4] providing naturally normalized ODFs at each voxel. The amount of ODF spherical deconvolution may be specified with the -s parameter, the estimation method with -R. 
+
+[3] Descoteaux M, Deriche R, Knösche TR, Anwander A. _Deterministic and probabilistic tractography based on complex fibre orientation distributions_. IEEE Transactions on Medical Imaging, 28(2):269-86, 2009.
+
+[4] Iman Aganj, Christophe Lenglet, Guillermo Sapiro, Essa Yacoub, Kamil Ugurbil, Noam Harel. _Reconstruction of the orientation distribution function in single‐and multiple‐shell q‐ball imaging within constant solid angle_. Magnetic Resonance in Medicine, 64(2):554-566, 2010.
+
+**Example:**
+`animaODFEstimator -i DWI.nii.gz -o ODF.nii.gz -g grads.bvec -k 6 -R` estimates ODFs of order 6 from DWI.nii.gz using Aganj et al. method.
+
+### Generalized FA
+
+`animaGeneralizedFA` computes the generalized fractional anisotropy from an image of ODFs stored in our format.
+
 ## Tractography
