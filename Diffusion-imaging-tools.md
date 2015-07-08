@@ -20,7 +20,7 @@ _animaComputeDTIScalarMaps_ computes the usual fractional anisotropy (FA) and ap
 
 ### Log-Euclidean tools
 
-These tools implement Arsigny et al. log and exponential maps on tensors as explained in [1]:
+These tools implement Arsigny et al. log and exponential maps on tensors:
 
 [1] Vincent Arsigny, Pierre Fillard, Xavier Pennec, and Nicholas Ayache. _Log-Euclidean Metrics for Fast and Simple Calculus on Diffusion Tensors_. Magnetic Resonance in Medicine, 56(2):411-421, August 2006.
 
