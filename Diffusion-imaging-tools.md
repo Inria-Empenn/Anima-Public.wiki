@@ -50,3 +50,27 @@ In all ANIMA tools, the ODFs are represented in the real spherical harmonics bas
 `animaGeneralizedFA` computes the generalized fractional anisotropy from an image of ODFs stored in our format.
 
 ## Tractography
+
+AINMA implements tractography based on the two yet supported models: DTI and ODFs. It can be further divided into two classes of tractography methods: deteerministic and probabilistic.
+
+### Deterministic tractography
+
+Deterministic tractography algorithms are described in [5]. They implement FACT [6] for DTI and a modified version of it to handle crossing fibers for ODFs. Those algorithms progress step by step following the local directions provided by the local model available and stopping if some criterions are met (local fiber angle, fiber length, FA threshold, ...).
+
+`animaDTITractography` implements DTI based deterministic tractography.
+
+`animaODFTractography` implements ODF based deterministic tractography, retaining secondary directions provided by ODF for future branching.
+
+[5] Nicolas Wiest-Daesslé, Olivier Commowick, Aymeric Stamm, Patrick Perez, Christian Barillot, Romuald Seizeur, Sylvain Prima. _Comparison of 3 Diffusion Models to Track the Hand Motor Fibers within the Corticospinal Tract Using Functional, Anatomical and Diffusion MRI_. MICCAI 2011 Workshop on Computational Diffusion MRI (CDMRI'11), pp 150-157, Sep 2011.
+
+[6] Susumu Mori, Barbara J. Crain, V. P. Chacko, Peter C. M. Van Zijl. _Three-dimensional tracking of axonal projections in the brain by magnetic resonance imaging_. Annals of Neurology, 45(2):265–269, 1999.
+
+### Probabilistic tractography
+
+Probabilistic tractography tools implement for ODF and DTI our multi-modal particle filtering framework for probabilistic tractography [7]. It relies on the simultaneous propagation of particles and their filtering relative to previous directions and the current model. This method further implements clustering of the particles to retain multi-modality, i.e. branching fibers.
+
+`animaDTIProbabilisticTractography` implements the filter for DTI tractography.
+
+`animaODFProbabilisticTractography` implements the filter for ODF tractography.
+
+[8] Aymeric Stamm, Olivier Commowick, Christian Barillot, Patrick Perez. _Adaptive Multi-modal Particle Filtering for Probabilistic White Matter Tractography_. Information Processing in Medical Imaging, pp 594-606, 2013.
