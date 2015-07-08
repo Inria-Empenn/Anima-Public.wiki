@@ -1,7 +1,33 @@
-
-
 # Patient to group comparison
+
+## General patient to group comparison
+
+Patient to group comparison tools provides ways to compare a single patient image (scalar, log-tensor fields, vector fields, ODFs,...) to a group (population) of control images. The most general executable for it is `animaPatientToGroupComparison`. It handles any vector image type that represents data in a vector space (e.g. scalar images, log-tensor images obtained from `animaLogTensors`, stacked multimodal data...). It implements the test proposed in [1] but without direction sampling of the data. It also handles dimensionality reduction through PCA on the control database (-E and -e options).
+
+**Example:** `animaPatientToGroupComparison -i testedImage.nii.gz -I listControls.txt -o zScore.nii.gz -O pValues.nii.gz -m computationMask.nii.gz` tests at each voxel testedImage against the list of controls (specified in listControls.txt: one line = one image to load). For speed reasons, it is highly desirable to use computationMask.nii.gz, which can be the intersection of brain masks of the controls and the tested image. It outputs p-values and z-scores of the test.
 
 ## ODF patient to group comparison
 
+`animaPatientToGroupODFComparison` implements the same test as in [1] but for ODF data. In addition to parameters of `animaPatientToGroupComparison`, the user has to specify a set of gradient directions (bvec or text file) on which the ODF will be sampled.
+
 ## Non local patient to group comparison
+
+Non-local patient to group comparison tools implement the method proposed in [2] for DTI images. These consist of three tools. The main one is `animaNLMeansPatientToGroupComparison` which performs the comparison itself by looking for patches around a given position, similarly to NL-Means denoising. It adds two options (-d and -D) to perform the average and standard deviation tests on the test image. Those two options require images as an input. **To be verified and continued...**
+
+## Multiple comparisons correction
+
+When doing the above mentioned tests, multiple comparisons are being made that need to be corrected for. `animaFDRCorrectPValues` implements FDR correction as presented by Benjamini and Hochberg [3]. It provides as an output thresholded p-values at q-value specified by the -q option.
+
+# Low memory tools
+
+All preceding tools have their `animaLowMem` counterparts, as they usually require a lot of memory to run which may not be available on a single computer. These low memory tools include options to split the input images in every direction and process either a single sub-part of them or all of them in a sequential order. 
+
+`animaMergeBlockImages` can then use the output description file and a geometry image to rebuild the final result. 
+
+**Warning:** these low memory tools are much slower as they spend most of their time reading images. However, they can be run on a cluster if available.
+
+# References
+
+1. Olivier Commowick, Adil Maarouf, Jean-Christophe Ferré, Jean-Philippe Ranjeva, Gilles Edan, Christian Barillot. _Diffusion MRI abnormalities detection with orientation distribution functions: A multiple sclerosis longitudinal study_. Medical Image Analysis, 22(1):114-123, 2015.
+2. Olivier Commowick, Aymeric Stamm. _Non-local robust detection of DTI white matter differences with small databases_. 15th International Conference on Medical Image Computing and Computer Assisted Intervention, Oct 2012, Nice, France. 15 (Pt 3), pp.476-84, 2012, LNCS.
+3. Y. Benjamini and Y. Hochberg. _Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing_. Journal of the Royal Statistical Society. Series B (Methodological), Vol. 57, No. 1 (1995), pp. 289-300.
