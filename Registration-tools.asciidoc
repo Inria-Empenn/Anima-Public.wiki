@@ -14,7 +14,19 @@ Non linear registration of anatomical images (`animaDenseSVFBMRegistration`) sha
 
 ## Non linear DTI registration
 
+Non linear DTI registration (`animaDenseTensorSVFBMRegistration`) implements the same algorithms as in scalar images registration with finite strain tensor reorientation. Parameters are the same except the similarity metrics which implement those proposed in [4] (tensor oriented generalized correlation). Note that the block variance may be much smaller for tensors and it is advised to set the minimal variance (-s) to 0 by default.
+
 ## EPI distortion correction
+
+ANIMA proposes two tools for EPI distortion correction of images: 
+- `animaDistortionCorrection` which implements the method proposed by Voss et al. [5]
+- `animaBMDistortionCorrection` which implements the symmetric block-matching method proposed in [6]. It uses the same kind of parameters as previous block-matching registration algorithms.
+
+From our experience, we found out it is best to use both for correcting for distortion: `animaDistortionCorrection` being used as the initialization for `animaBMDistortionCorrection`. Both tools use two 3D images with reversed phase encoding directions as their input, the direction that was used in the acquisition may be specified using the -d parameter (0 = X axis, 1 = Y axis, 2 = Z axis). The transformation found may then be applied to a whole 4D volume using our resampling tools.
+
+**Example:** 
+- `animaDistortionCorrection -f AP_Image.nii.gz -b PA_Image.nii.gz -o Init_Correction.nii.gz -s 2` computes an initial correction field using Voss et al. method, with a smoothing sigma of 2 voxels (-s parameter)
+- `animaBMDistortionCorrection -f AP_Image.nii.gz -b PA_Image.nii.gz -i Init_Correction.nii.gz -o BM_Corrected_Image.nii.gz -O BM_Correction.nii.gz` starts from the initial transformation Init_Correction.nii.gz and computes a more precise BM_Correction.nii.gz dense transformation (note that contrary to previous algorithms, these transformations are not SVFs but dense displacement fields). It also outputs the average of AP and PA images after correction into BM_Correction.nii.gz.
 
 ## Symmetry plane computation and constrained registration
 
@@ -22,5 +34,7 @@ Non linear registration of anatomical images (`animaDenseSVFBMRegistration`) sha
 
 # References
 
-1. 
-2. 
+1. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Block-Matching Strategies for Rigid Registration of Multimodal Medical Images_. 9th IEEE International Symposium on Biomedical Imaging (ISBI), pp. 700-703, 2012.
+2. S. Ourselin, A. Roche, S. Prima, and N. Ayache. _Block Matching: A General Framework to Improve Robustness of Rigid Registration of Medical Images_. Third International Conference on Medical Robotics, Imaging And Computer Assisted Surgery (MICCAI), volume 1935 of LNCS, pp. 557-566, 2000.
+3. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Automated diffeomorphic registration of anatomical structures with rigid parts: application to dynamic cervical MRI_. 15th International Conference on Medical Image Computing and Computer Assisted Intervention, pp.163-70, 2012.
+4. Ralph Suarez, Olivier Commowick, Sanjay Prabhu, Simon K. Warfield. _Automated delineation of white matter fiber tracts with a multiple region-of-interest approach_. NeuroImage, 59 (4), pp.3690-3700, 2012.
