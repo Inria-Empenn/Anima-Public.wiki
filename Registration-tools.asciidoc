@@ -45,6 +45,24 @@ In addition to traditional registration, we provide tools to compute and use the
 
 ## Applying transformations or distortion correction
 
+### EPI distortion correction
+
+EPI distortion correction works in a slightly different way as other resampling tools. The tool provided is called `animaApplyDistortionCorrection`. It takes as inputs a 4D image with regular phase encoding direction (-f parameter) and optionally a 4D image with reversed phase encoding direction (for better correction, -b parameter). Then, using transformations coming from the previous tools, it corrects for distortion (if -b is provided the output will be the average of the two corrected images).
+
+**Example:** `animaApplyDistortionCorrection -f DWI_AP.nii.gz -t BM_Correction.nii.gz -o DWI_Corrected.nii.gz` applies the previously obtained transormation to the whole DWI volume to correct its distortion.
+
+### Constructing series of transformations descriptions
+
+All other transform application tools require the input transformations to be given as an XML file which describes a series of transformations. It can take several option but the simple example is the following:
+
+`animaTransformSerieXmlGenerator -i transform_aff.txt -i transform_nl.nii.gz -o transforms.xml` creates the description of the two transformations (the specified order is the order in which they will be applied).
+
+### Applying a transformation
+
+Applying a transformation requires the previous XML description file. Two tools are available (one for scalar images - `animaApplyTransformSerie`, one for tensor images - `animaTensorApplyTransformSerie`). Both require a geometry image to tell in which space the resampling will take place (-g parameter).
+
+**Example:** `animaApplyTransformSerie -i Floating.nii.gz -g Reference.nii.gz -t transforms.xml -o F_resampled.nii.gz` will apply the transforms in transforms.xml to resample Floating on Reference.
+
 # References
 
 1. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Block-Matching Strategies for Rigid Registration of Multimodal Medical Images_. 9th IEEE International Symposium on Biomedical Imaging (ISBI), pp. 700-703, 2012.
