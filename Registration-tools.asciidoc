@@ -2,9 +2,15 @@ This part describes registration features in ANIMA. It, as of now, includes line
 
 ## Linear registration
 
-ANIMA provides linear registration using a block-matching algorithm as presented in [1]. 
+ANIMA provides linear registration (`animaPyramidalBMRegistration`) using a block-matching algorithm as presented in [1,2]. It may use BOBYQA or exhaustive optimization for finding matches (--opt parameter). Transformations between blocks may be translations, rigid or affine (experimental) transformations (-t parameter). The result global transform (writable in any ITK supported format) may be a translation, rigid or affine transformation. Both this executable and the next one use a local squared correlation coefficient as the default similarity measure between blocks (--metric parameter).
+
+**Example:** `animaPyramidalBMRegistration -r Reference.nii.gz -m Floating.nii.gz -o Floating_On_Ref.nii.gz -O transform_aff.txt -s 10 -p 4 -l 1 --ot 2` registers Floating.nii.gz on Reference.nii.gz using a global affine transform (--ot parameter), on a multi-resolution pyramid of 4 levels (-p parameter), but stopping at the one before last level (-l parameter). For matching, it uses only those blocks where the standard deviation is above 10.
 
 ## Non linear anatomical registration
+
+Non linear registration of anatomical images (`animaDenseSVFBMRegistration`) shares many parameters with linear registration. It however estimates a stationary velocity field between two images [3], modeling a dense non linear  transformation between the images. The output is therefore a vector image containing the SVF. This executable implements the method proposed in [4]. It requires that the two input images have the same sizes and orientations. It is usually highly recommended to perform non linear registration after global rigid/affine registration.
+
+**Example:** `animaDenseSVFBMRegistration -r Reference.nii.gz -m Floating_aff.nii.gz -o Floating_On_Ref.nii.gz -O transform_nl.nii.gz -p 3 -l 0` registers Floating_aff.nii.gz on Reference.nii.gz on a multi-resolution pyramid of 3 levels (-p parameter), stopping at full resolution (-l parameter). 
 
 ## Non linear DTI registration
 
@@ -17,3 +23,4 @@ ANIMA provides linear registration using a block-matching algorithm as presented
 # References
 
 1. 
+2. 
