@@ -2,6 +2,7 @@ ANIMA consists of several modules. The following links describe the available ma
 
 * [Diffusion imaging](https://github.com/Inria-Visages/Anima-Public/wiki/Diffusion-imaging-tools)
 * [Registration](https://github.com/Inria-Visages/Anima-Public/wiki/Registration-tools)
+* [Segmentation](https://github.com/Inria-Visages/Anima-Public/wiki/Segmentation-tools)
 * [Patient to group comparison](https://github.com/Inria-Visages/Anima-Public/wiki/Patient-to-group-comparison-tools)
 * [MR relaxometry](https://github.com/Inria-Visages/Anima-Public/wiki/Relaxometry-tools)
 * [MR denoising](https://github.com/Inria-Visages/Anima-Public/wiki/Denoising-tools)
