@@ -6,6 +6,8 @@ ANIMA provides a set of software tools contributed by and coming from the resear
 
 ## Documentation
 
+Here are a few documentation topics regarding the code and research tools available. For any additional question, subscribe to our users list [anima-users@inria.fr](mailto:sympa_inria@inria.fr?subject=subscribe anima-users).
+
 * [Compiling ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Compiling-ANIMA)
 * [Available tools in ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Available-tools-in-ANIMA)
 * [Code doxygen](https://inria-visages.github.io/Anima-Public/classes.html)
