@@ -14,4 +14,4 @@ Here are a few documentation topics regarding the code and research tools availa
 
 ## License
 
-Anima is distributed under the Affero GPL (AGPL v3) license. See the License.txt file in the repository
+Anima is distributed under the Affero GPL (AGPL v3) license. A specific license may also be tuned for your specific use. See details and contacts in the License.txt file in the repository
