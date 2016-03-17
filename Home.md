@@ -11,6 +11,7 @@ Here are a few documentation topics regarding the code and research tools availa
 * [Compiling ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Compiling-ANIMA)
 * [Available tools in ANIMA](https://github.com/Inria-Visages/Anima-Public/wiki/Available-tools-in-ANIMA)
 * [Code doxygen](https://inria-visages.github.io/Anima-Public/classes.html)
+* [Releases](https://github.com/Inria-Visages/Anima-Public/releases)
 
 ## License
 
