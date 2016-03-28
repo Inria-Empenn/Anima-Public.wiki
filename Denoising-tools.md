@@ -20,7 +20,7 @@ NL-Means denoising is an implementation of the two papers from the team to denoi
 
 ### NL-Means for scalar images
 
-`animaNLMeans` implements patch-based denoising for scalar images, considering it as a single image without a temporal dimension. It includes all parameters described in [1], including patch half size (real size being 2N+1), patch half search neighborhood, beta parameterfor weighting, ... One can choose between [1] and [2] (-W option).
+`animaNLMeans` implements patch-based denoising for scalar images, considering it as a single image without a temporal dimension. It includes all parameters described in [1], including patch half size (real size being 2N+1), patch half search neighborhood, beta parameter for weighting, ... One can choose between [1] and [2] with the -W option.
 
 **Example:**
 `animaNLMeans -i Image.nii.gz -o OutImage.nii.gz -W 1 -b 0.5` performs denoising of Image.nii.gz with the default parameters, a beta parameter of 0.5 and assuming Rician noise.
