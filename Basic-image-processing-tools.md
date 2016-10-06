@@ -47,10 +47,6 @@ For a 4D image 4x4x4x4, the arguments `--xindex 1 --zindex 1 --zsize 2 --tindex 
 
 `animaImageSmoother` simply applies Gaussian smoothing with a specific sigma value to an image using Young - Van Vliet's recursive smoothing filter implemented in ITK [2].
 
-## Image masking
-
-`animaMaskImage` simply takes an image and a binary mask and applies the mask to the input image.
-
 ## Morphological operations
 
 `animaMorphologicalOperations` computes usual morphological operations (erosion, dilation, opening, closure), with a specified radius expressed in millimeters. 
