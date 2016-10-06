@@ -43,10 +43,6 @@ If you give arguments size of zero the corresponding dimension will be collapsed
 **Example:**
 For a 4D image 4x4x4x4, the arguments `--xindex 1 --zindex 1 --zsize 2 --tindex 3 --tsize 0` will result in an image 3x4x2 where the x dim corresponds to [1,2,3] of the input, y[0,3], zindex[1,2] and tindex is collapsed, only the last sequence has been kept.
 
-## Dice score computation
-
-`animaDiceMeasure` computes the Dice score between two labeled segmentations. For binary images, it computes the Dice or Jaccard scores. For multi-labeled images, it either outputs the individual label scores or the total overlap score as in Klein et al. [1] (-T option).
-
 ## Image smoothing
 
 `animaImageSmoother` simply applies Gaussian smoothing with a specific sigma value to an image using Young - Van Vliet's recursive smoothing filter implemented in ITK [2].
@@ -58,13 +54,6 @@ For a 4D image 4x4x4x4, the arguments `--xindex 1 --zindex 1 --zsize 2 --tindex 
 ## Morphological operations
 
 `animaMorphologicalOperations` computes usual morphological operations (erosion, dilation, opening, closure), with a specified radius expressed in millimeters. 
-
-## Image thresholding
-
-`animaThrImage` thresholds an image, using one or several thresholds. 
-
-**Example:**
-`animaThrImage -i Image.nii.gz -t 0.5 -u 1.5 -o BinaryImage.nii.gz` thresholds the input Image.nii.gz to keep only voxels whose values are between 0.5 and 1.5.
 
 # References
 
