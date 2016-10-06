@@ -2,6 +2,12 @@ This section describes only the core estimation and tractography features of ANI
 
 # Diffusion imaging
 
+## Multiple compartment models estimation
+
+### MCM estimation
+
+### MCM averaging
+
 ## DTI estimation and processing
 
 ### DTI estimation
