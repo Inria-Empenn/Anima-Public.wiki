@@ -1,5 +1,31 @@
 This part describes segmentation features in ANIMA. It, as of now, includes multiple sclerosis segmentation tools and graph-cut segmentation. Documentation and references coming soon
 
+## Basic segmentation tools
+
+We provide a set of basic tools related to segmentation that can be used easily.
+
+### Dice score computation
+
+`animaDiceMeasure` computes the Dice score between two labeled segmentations. For binary images, it computes the Dice or Jaccard scores. For multi-labeled images, it either outputs the individual label scores or the total overlap score as in Klein et al. [1] (-T option).
+
+### Image thresholding
+
+`animaThrImage` thresholds an image, using one or several thresholds. 
+
+**Example:**
+`animaThrImage -i Image.nii.gz -t 0.5 -u 1.5 -o BinaryImage.nii.gz` thresholds the input Image.nii.gz to keep only voxels whose values are between 0.5 and 1.5.
+
+`animaOtsuThrImage` computes the Otsu automatic thresholding in several classes of an input image.
+
+### Image holes filler
+
+`animaFillHoleImage` provides a simple tool that fills small holes in segmentations that are not connected with the background.
+
+
+### Image masking
+
+`animaMaskImage` simply takes an image and a binary mask and applies the mask to the input image.
+
 ## Graph cut segmentation
 
 ## Multiple sclerosis lesions segmentation
