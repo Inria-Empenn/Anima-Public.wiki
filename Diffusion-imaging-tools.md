@@ -4,9 +4,25 @@ This section describes only the core estimation and tractography features of ANI
 
 ## Multiple compartment models estimation
 
+As of version 2.0, Anima provides tools for the estimation and processing of multi-compartment models. So far, we have implemented results of our research from papers on estimation and model averaging of MCM. More works on tractography are to come in future releases.
+
 ### MCM estimation
 
+The `animaMCMEstimator` tool provides an implementation of MCM estimation from DWI data, following the maximum likelihood method described in [8]. It provides in its public version tools to estimate models including isotropic compartments (free water, isotropic restricted water, dot compartment, and directional compartments (stick, zeppelin, tensor). The binary release also allows for the estimation of the DDI compartment model [9]. 
+
+**Example:**
+`animaMCMEstimator -i DWI.nii.gz -o MCM_n2.mcm -O MCM_n2_b0.nrrd -g DWI.bvec -b DWI.bval -n 2 -c 3 -F -R --optimizer levenberg --ml-mode 2` estimates a multi-tensor model with two components (-c 3), a free water compartment (-F) and an isotropic restricted water compartment (-R), using the variable projection method (--ml-mode 2) and the Levenberg Marquardt algorithm. 
+
+More options of this tool are available in the documentation of `animaMCMEstimator`. Interestingly the number of random restarts has a large influence on computation time (but also on precision). We fix it by default to 6 but getting to smaller values will make the estimation faster.
+
+The output file format is the MCM format that may be read by [medInria](http://med.inria.fr) in its nightly builds. The format is an XML file linking to individual compartment images and weights.
+
 ### MCM averaging
+
+In addition to estimation, we provide two ways of performing model selection and averaging:
+
+* `animaMCMEstimator` proposes model selection based on AICc criterion (option -C): in that case, all models from 0 to N will be estimated and the one with the optimal AICc will be kept
+* The binary Anima tools include one called `animaMCMAveraging` that implements the method proposed in [10]. This method uses outputs from model estimations from 0 to N fiber compartments and their AICc scores (produced by `animaMCMEstimator`) to compute an average MCM volume with simplification to the optimal number of fibres in each voxel. This tool is not yet open source and as such will be distributed only as binary versions in the Anima releases.
 
 ## DTI estimation and processing
 
@@ -76,3 +92,6 @@ Probabilistic tractography tools implement for ODF and DTI our multi-modal parti
 5. Nicolas Wiest-Daesslé, Olivier Commowick, Aymeric Stamm, Patrick Perez, Christian Barillot, Romuald Seizeur, Sylvain Prima. _Comparison of 3 Diffusion Models to Track the Hand Motor Fibers within the Corticospinal Tract Using Functional, Anatomical and Diffusion MRI_. MICCAI 2011 Workshop on Computational Diffusion MRI (CDMRI'11), pp 150-157, Sep 2011.
 6. Susumu Mori, Barbara J. Crain, V. P. Chacko, Peter C. M. Van Zijl. _Three-dimensional tracking of axonal projections in the brain by magnetic resonance imaging_. Annals of Neurology, 45(2):265–269, 1999.
 7. Aymeric Stamm, Olivier Commowick, Christian Barillot, Patrick Perez. _Adaptive Multi-modal Particle Filtering for Probabilistic White Matter Tractography_. Information Processing in Medical Imaging, pp 594-606, 2013.
+8. Aymeric Stamm, Olivier Commowick, Simon K. Warfield, Simone Vantini. _Comprehensive Maximum Likelihood Estimation of Diffusion Compartment Models Towards Reliable Mapping of Brain Microstructure_. 19th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 2016.
+9. Aymeric Stamm, Patrick Pérez, Christian Barillot. _A new multi-fiber model for low angular resolution diffusion MRI_. IEEE International Symposium on Biomedical Imaging, 2012.
+10. Aymeric Stamm, Olivier Commowick, Patrick Pérez, Christian Barillot. _Fast Identification of Optimal Fascicle Configurations from Standard Clinical Diffusion MRI Using Akaike Information Criterion_. IEEE International Symposium on Biomedical Imaging, 2014.
