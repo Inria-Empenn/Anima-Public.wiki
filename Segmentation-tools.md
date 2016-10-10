@@ -21,20 +21,21 @@ We provide a set of basic tools related to segmentation that can be used easily.
 
 `animaFillHoleImage` provides a simple tool that fills small holes in segmentations that are not connected with the background.
 
-
 ### Image masking
 
 `animaMaskImage` simply takes an image and a binary mask and applies the mask to the input image.
 
 ## Graph cut segmentation
 
+We provide an implementation of Lecoeur et al. graph cut segmentation algorithm [1], using the spectral gradient for multimodal images. It is implemented in the `animaGraphCut` tool.
+
 ## Multiple sclerosis lesions segmentation
 
-We provide an implementation of one of the multiple sclerosis (MS) segmentation algorithms developed in the Visages team [1,2]. This method is based on a tissue classification of multiple channel images and uses graph cut to delineate T2 hyper-intense lesions. It takes as an input three modalities among T1, T2, DP and FLAIR as well as a brain mask.
+We provide an implementation of one of the multiple sclerosis (MS) segmentation algorithms developed in the Visages team [2,3]. This method is based on a tissue classification of multiple channel images and uses graph cut to delineate T2 hyper-intense lesions. It takes as an input three modalities among T1, T2, DP and FLAIR as well as a brain mask.
 
 **Example:** `animaGcStremMsLesionsSegmentation -m brain_mask.nii.gz -a 1 --rej 0.2 --min-fuzzy 1 --max-fuzzy 2 --intT2 3 --intFLAIR 2 --rb --ml 3 -i T1.nii.gz -j T2.nii.gz -l FLAIR.nii.gz --ini 2 -o lesion_seg.nii.gz --out-csf csf_seg.nii.gz --out-gm gm_seg.nii.gz --out-wm wm_seg.nii.gz --out-gc gc_seg.nii.gz`. This command line uses T1, T2 and FLAIR images as an input, as well as brain_mask.nii.gz as a skull-stripping mask and compute their GCEM segmentation. The parameters are as follows: 
 
-* -a option specifies the type of algorithm (0 is STREM [1], 1 is GCEM [2]). 
+* -a option specifies the type of algorithm (0 is STREM [2], 1 is GCEM [3]). 
 * --rej : percentage of outliers rejection
 * --min-fuzzy : minimal value for fuzzy rules
 * --max fuzzy : maximal value for fuzzy rules
@@ -47,5 +48,6 @@ We provide an implementation of one of the multiple sclerosis (MS) segmentation 
 
 # References
 
-1. Daniel García-Lorenzo, Sylvain Prima, Douglas Arnold, Louis Collins, Christian Barillot. _Trimmed-likelihood estimation for focal lesions and tissue segmentation in multisequence MRI for multiple sclerosis_. IEEE Transactions on Medical Imaging, 30 (8), pp.1455-67, 2011.
-2. Daniel García-Lorenzo, Jérémy Lecoeur, Douglas Arnold, D. Louis Collins, Christian Barillot. _Multiple Sclerosis lesion segmentation using an automatic multimodal Graph Cuts_. 12th International Conference on Medical Image Computing and Computer Assisted Intervention, LNCS 5762, pp.584-591, 2009.
+1. Jérémy Lecoeur, Sean Patrick Morrissey, Jean-Christophe Ferré, Douglas Arnold, D. Louis Collins, Christian Barillot. _Multiple Sclerosis Lesions Segmentation using Spectral Gradient and Graph Cuts_. Medical Image Analysis on Multiple Sclerosis (validation and methodological issues), MICCAI workshop, 2008.
+2. Daniel García-Lorenzo, Sylvain Prima, Douglas Arnold, Louis Collins, Christian Barillot. _Trimmed-likelihood estimation for focal lesions and tissue segmentation in multisequence MRI for multiple sclerosis_. IEEE Transactions on Medical Imaging, 30 (8), pp.1455-67, 2011.
+3. Daniel García-Lorenzo, Jérémy Lecoeur, Douglas Arnold, D. Louis Collins, Christian Barillot. _Multiple Sclerosis lesion segmentation using an automatic multimodal Graph Cuts_. 12th International Conference on Medical Image Computing and Computer Assisted Intervention, LNCS 5762, pp.584-591, 2009.
