@@ -21,8 +21,14 @@ The output file format is the MCM format that may be read by [medInria](http://m
 
 In addition to estimation, we provide two ways of performing model selection and averaging:
 
-* `animaMCMEstimator` proposes model selection based on AICc criterion (option -C): in that case, all models from 0 to N will be estimated and the one with the optimal AICc will be kept
+* `animaMCMEstimator` proposes model selection based on AICc criterion (option -M): in that case, all models from 0 to N will be estimated and the one with the optimal AICc will be kept
 * The binary Anima tools include one called `animaMCMAveraging` that implements the method proposed in [10]. This method uses outputs from model estimations from 0 to N fiber compartments and their AICc scores (produced by `animaMCMEstimator`) to compute an average MCM volume with simplification to the optimal number of fibres in each voxel. This tool is not yet open source and as such will be distributed only as binary versions in the Anima releases.
+
+**Examples:**
+
+`animaMCMEstimator -i DWI.nii.gz -o MCM_n3_MS.mcm -O MCM_n3_MS_b0.nrrd -g DWI.bvec -b DWI.bval -n 3 -c 3 -FR --optimizer levenberg --ml-mode 2 -M` computes a multi-tensor model at each voxel, with at most 3 anisotropic compartments per voxel (this number being decided based on the AICc criterion).
+
+`animaMCMAveraging -i listMCM.txt -o MCM_avg.mcm -a listAIC.txt -m MCM_avg_mose.nrrd -C` performs model averaging as proposed in [10], with model simplification. It uses as an input two text files, each having on each line an image file name. `listMCM.txt` contains the list of MCM files to be averaged (from 0 to N anisotropic compartments) and `listAIC.txt` contains the corresponding AICc files (all these images may be written from `animaMCMEstimator`).
 
 ## DTI estimation and processing
 
