@@ -17,9 +17,15 @@ Non-local patient to group comparison tools implement the method proposed in [2]
 - `animaLocalPatchMeanDistance` takes as an input the list of controls and provides two outputs: the one from -o is to be used for -d input of `animaNLMeansPatientToGroupComparison`, the one from -O is to be used for -D input of `animaNLMeansPatientToGroupComparison`)
 - `animaLocalPatchCovarianceDistance` takes as an input the list of controls and provides two outputs: the one from -o is to be used for --dbcovave input of `animaNLMeansPatientToGroupComparison`, the one from -O is to be used for --dbcovstd input of `animaNLMeansPatientToGroupComparison`)
 
-## Multiple comparisons correction
+# Group comparison tools
 
-When doing the above mentioned tests, multiple comparisons are being made that need to be corrected for. `animaFDRCorrectPValues` implements FDR correction as presented by Benjamini and Hochberg [3]. It provides as an output thresholded p-values at q-value specified by the -q option.
+We provide an implementation of a population comparison tool proposed by Whitcher et al. [3] and used for neonates comparison in [4]. This test is based on the computation of inter- and intra-group distances computation and their use to derive a statistical test of groupies voxel differences. As such our implementation uses as an input vector images for which a L2 distance may be computed (such as log-vectors of tensors or scalar images) and outputs a map of p-values (not corrected for multiple comparisons (see next section).
+
+**Example:** `animaCramersTest -l dataList.txt -m computationMask.nrrd -o outputPValues.nrrd -f firstGroup.txt -s secondGroup.txt`
+
+# Multiple comparisons correction
+
+When doing the above mentioned tests, multiple comparisons are being made that need to be corrected for. `animaFDRCorrectPValues` implements FDR correction as presented by Benjamini and Hochberg [5]. It provides as an output thresholded p-values at q-value specified by the -q option.
 
 # Low memory tools
 
