@@ -59,7 +59,7 @@ All other transform application tools require the input transformations to be gi
 
 ### Applying a transformation
 
-Applying a transformation requires the previous XML description file. Two tools are available (one for scalar images - `animaApplyTransformSerie`, one for tensor images - `animaTensorApplyTransformSerie`). Both require a geometry image to tell in which space the resampling will take place (-g parameter). If the transformation series is globally linear, it may be applied to a gradient file of diffusion images. `animaApplyTransformSerie` now supports 3D and 4D images (in the latter case, the transformation is applied independently to each of the 3D sub-volumes).
+Applying a transformation requires the previous XML description file. Three tools are available (one for scalar images - `animaApplyTransformSerie`, one for tensor images - `animaTensorApplyTransformSerie`, one for multi-compartment model images [10] `animaMCMApplyTransformSerie`). Both require a geometry image to tell in which space the resampling will take place (-g parameter). If the transformation series is globally linear, it may be applied to a gradient file of diffusion images. `animaApplyTransformSerie` now supports 3D and 4D images (in the latter case, the transformation is applied independently to each of the 3D sub-volumes).
 
 **Example:** `animaApplyTransformSerie -i Floating.nii.gz -g Reference.nii.gz -t transforms.xml -o F_resampled.nii.gz` will apply the transforms in transforms.xml to resample Floating on Reference.
 
@@ -82,7 +82,8 @@ We provide a tool named `animaLinearTransformArithmetic` to compose and perform 
 3. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Automated diffeomorphic registration of anatomical structures with rigid parts: application to dynamic cervical MRI_. 15th International Conference on Medical Image Computing and Computer Assisted Intervention, pp.163-70, 2012.
 4. Ralph Suarez, Olivier Commowick, Sanjay Prabhu, Simon K. Warfield. _Automated delineation of white matter fiber tracts with a multiple region-of-interest approach_. NeuroImage, 59 (4), pp.3690-3700, 2012.
 5. H.U. Voss, R. Watts, A.M. Ulugc, D. Ballona. _Fiber tracking in the cervical spine and inferior brain regions with reversed gradient diffusion tensor imaging_. Magnetic Resonance in Medicine, 24(3):231–239, 2006.
-6. Renaud Hedouin, Olivier Commowick, Maxime Taquet, Elise Bannier, Benoit Scherrer, Simon Warfield, Christian Barillot. _Symmetric Block-Matching Registration for the Distortion Correction of Echo-Planar Images_. IEEE International Symposium on Biomedical Imaging (ISBI),pp. 717-720, 2015.
+6. Renaud Hédouin, Olivier Commowick, Elise Bannier, Benoit Scherrer, Maxime Taquet, Simon Warfield, Christian Barillot. _Block-Matching Distortion Correction of Echo-Planar Images With Opposite Phase Encoding Directions_. IEEE Transactions on Medical Imaging, in press available online, 2017.
 7. S. Prima, S. Ourselin, N. Ayache. _Computation of the Mid-Sagittal Plane in 3D Brain Images_. IEEE Transactions on Medical Imaging, 21(2):122-138, February 2002.
 8. Sylvain Prima, Olivier Commowick. _Multimodal rigid-body registration of 3D brain images using bilateral symmetry_. Medical Imaging: Image Processing, SPIE, 8669, pp.866911, 2013.
 9. V. Arsigny, O. Commowick, N. Ayache, X. Pennec. _A Fast and Log-Euclidean Polyaffine Framework for Locally Linear Registration_. Journal of Mathematical Imaging and Vision, 33(2):222-238, February 2009.
+10. Renaud Hédouin, Olivier Commowick, Aymeric Stamm, Christian Barillot. Interpolation and Averaging of Multi-Compartment Model Images, 18th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 354-362, 2015.
