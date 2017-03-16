@@ -79,15 +79,17 @@ Deterministic tractography algorithms are described in [5]. They implement FACT 
 
 `animaDTITractography` implements DTI based deterministic tractography.
 
-`animaODFTractography` implements ODF based deterministic tractography, retaining secondary directions provided by ODF for future branching.
+`animaMCMTractography` implements multi-compartment models based deterministic tractography.
 
 ### Probabilistic tractography
 
-Probabilistic tractography tools implement for ODF and DTI our multi-modal particle filtering framework for probabilistic tractography [7]. It relies on the simultaneous propagation of particles and their filtering relative to previous directions and the current model. This method further implements clustering of the particles to retain multi-modality, i.e. branching fibers.
+Probabilistic tractography tools implement for MCM, ODF and DTI our multi-modal particle filtering framework for probabilistic tractography [7]. It relies on the simultaneous propagation of particles and their filtering relative to previous directions and the current model. This method further implements clustering of the particles to retain multi-modality, i.e. branching fibers.
 
 `animaDTIProbabilisticTractography` implements the filter for DTI tractography.
 
 `animaODFProbabilisticTractography` implements the filter for ODF tractography.
+
+`animaMCMProbabilisticTractography` implements the filter for multi-compartment models tractography.
 
 # References
 
