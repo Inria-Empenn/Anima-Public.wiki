@@ -69,6 +69,12 @@ A tool to compute the Jacobian or its determinant of a displacement field transf
 
 **Example:** `animaDisplacementFieldJacobian -i inputField.nrrd -S -o dispFieldJacDeterminant.nrrd` computes the Jacobian matrix of the input SVF after its exponentiation. The Jacobian matrix is stored as a 9 component vector image stored in row first. 
 
+### Linear transformations arithmetic
+
+We provide a tool named `animaLinearTransformArithmetic` to compose and perform log-Euclidean operations on linear transformations as proposed by Arisgny et al. [9]. The tool proposes regular composition (-c), addition (-a), subtraction (-s), multiplication by a constant (-M), division by a constant (-D) in the log-Euclidean framework. 
+
+**Example:** `animaLinearTransformArithmetic -i transform.txt -a addedTransform.txt -o outputTransform.txt` performs the log-Euclidean addition of the two linear input transformations (in the ITK format) in the log-Euclidean framework.
+
 # References
 
 1. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Block-Matching Strategies for Rigid Registration of Multimodal Medical Images_. 9th IEEE International Symposium on Biomedical Imaging (ISBI), pp. 700-703, 2012.
@@ -79,3 +85,4 @@ A tool to compute the Jacobian or its determinant of a displacement field transf
 6. Renaud Hedouin, Olivier Commowick, Maxime Taquet, Elise Bannier, Benoit Scherrer, Simon Warfield, Christian Barillot. _Symmetric Block-Matching Registration for the Distortion Correction of Echo-Planar Images_. IEEE International Symposium on Biomedical Imaging (ISBI),pp. 717-720, 2015.
 7. S. Prima, S. Ourselin, N. Ayache. _Computation of the Mid-Sagittal Plane in 3D Brain Images_. IEEE Transactions on Medical Imaging, 21(2):122-138, February 2002.
 8. Sylvain Prima, Olivier Commowick. _Multimodal rigid-body registration of 3D brain images using bilateral symmetry_. Medical Imaging: Image Processing, SPIE, 8669, pp.866911, 2013.
+9. V. Arsigny, O. Commowick, N. Ayache, X. Pennec. _A Fast and Log-Euclidean Polyaffine Framework for Locally Linear Registration_. Journal of Mathematical Imaging and Vision, 33(2):222-238, February 2009.
