@@ -43,7 +43,7 @@ In addition to traditional registration, we provide tools to compute and use the
 - `animaSymmetryPlane -i B.nii.gz -o B_realign.nii.gz --out-realign-trsf B_sym.txt`: realigns B on its symmetry plane
 - `animaSymmetryConstrainedRegistration -r A.nii.gz -m B.nii.gz --ref-sym A_sym.txt --moving-sym B_sym.txt -F -o B_on_A.nii.gz -O B_on_A_rig.txt`: uses both transformations as inputs to make a constrained registration of A and B. The output transformation brings the original B on the original A with a rigid transformation. The -F option activates a faster constrained registration but which may lose a little accuracy (see [8]).
 
-## Applying transformations or distortion correction
+## Transformation tools (applying transformations, arithmetic, jacobian)
 
 ### EPI distortion correction
 
@@ -59,9 +59,15 @@ All other transform application tools require the input transformations to be gi
 
 ### Applying a transformation
 
-Applying a transformation requires the previous XML description file. Two tools are available (one for scalar images - `animaApplyTransformSerie`, one for tensor images - `animaTensorApplyTransformSerie`). Both require a geometry image to tell in which space the resampling will take place (-g parameter).
+Applying a transformation requires the previous XML description file. Two tools are available (one for scalar images - `animaApplyTransformSerie`, one for tensor images - `animaTensorApplyTransformSerie`). Both require a geometry image to tell in which space the resampling will take place (-g parameter). If the transformation series is globally linear, it may be applied to a gradient file of diffusion images. `animaApplyTransformSerie` now supports 3D and 4D images (in the latter case, the transformation is applied independently to each of the 3D sub-volumes).
 
 **Example:** `animaApplyTransformSerie -i Floating.nii.gz -g Reference.nii.gz -t transforms.xml -o F_resampled.nii.gz` will apply the transforms in transforms.xml to resample Floating on Reference.
+
+### Computing the Jacobian of a transformation
+
+A tool to compute the Jacobian or its determinant of a displacement field transformation is provided with the tool `animaDisplacementFieldJacobian`. If may handle SVF transformations using the `-S` option. More options for this tool are provided when using the `-h` option.
+
+**Example:** `animaDisplacementFieldJacobian -i inputField.nrrd -S -o dispFieldJacDeterminant.nrrd` computes the Jacobian matrix of the input SVF after its exponentiation. The Jacobian matrix is stored as a 9 component vector image stored in row first. 
 
 # References
 
