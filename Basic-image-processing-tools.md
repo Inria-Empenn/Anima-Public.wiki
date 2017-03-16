@@ -5,6 +5,12 @@
 **Example:**
 `animaImageArithmetic -i Image1.nii.gz -s Image2.nii.gz -o Diff.nii.gz` computes Image1 - Image2 into the result image Diff.nii.gz.
 
+## Image averaging
+
+`animaAverageImages` provides a tool to average multiple images (vector or scalar) into a single one. 
+
+**Example:** `animaAverageImages -i listFiles.txt -m listMasks.txt -o outputImage.nrrd` computes the average from all images listed in listFiles.txt. listMasks.txt specifies a list of masks of interest applicable for each image.
+
 ## Image collapse
 
 `animaCollapseImage` is a simple tool for converting a vector image (e.g. 3D vector file) into a (N+1)D image (e.g. a 4D scalar image).
