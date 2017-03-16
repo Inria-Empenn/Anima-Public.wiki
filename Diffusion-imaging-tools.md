@@ -2,7 +2,7 @@ This section describes only the core estimation and tractography features of ANI
 
 # Diffusion imaging
 
-## Multiple compartment models estimation
+## Multiple compartment models
 
 As of version 2.0, Anima provides tools for the estimation and processing of multi-compartment models. So far, we have implemented results of our research from papers on estimation and model averaging of MCM. More works on tractography are to come in future releases.
 
@@ -29,6 +29,10 @@ In addition to estimation, we provide two ways of performing model selection and
 `animaMCMEstimator -i DWI.nii.gz -o MCM_n3_MS.mcm -O MCM_n3_MS_b0.nrrd -g DWI.bvec -b DWI.bval -n 3 -c 3 -FR --optimizer levenberg --ml-mode 2 -M` computes a multi-tensor model at each voxel, with at most 3 anisotropic compartments per voxel (this number being decided based on the AICc criterion).
 
 `animaMCMModelAveraging -i listMCM.txt -o MCM_avg.mcm -a listAIC.txt -m MCM_avg_mose.nrrd -C` performs model averaging as proposed in [10], with model simplification. It uses as an input two text files, each having on each line an image file name. `listMCM.txt` contains the list of MCM files to be averaged (from 0 to N anisotropic compartments) and `listAIC.txt` contains the corresponding AICc files (all these images may be written from `animaMCMEstimator`).
+
+### MCM processing
+
+`animaMCMAverageImages` provides a way to average several volumes of MCM into just one (e.g. an atlas of those images), using the averaging and interpolation framework proposed in [11]. It works in a similar manner to the `animaAverageImages` described in the basic tools page.
 
 ## DTI estimation and processing
 
@@ -103,3 +107,4 @@ Probabilistic tractography tools implement for MCM, ODF and DTI our multi-modal 
 8. Aymeric Stamm, Olivier Commowick, Simon K. Warfield, Simone Vantini. _Comprehensive Maximum Likelihood Estimation of Diffusion Compartment Models Towards Reliable Mapping of Brain Microstructure_. 19th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 2016.
 9. Aymeric Stamm, Patrick Pérez, Christian Barillot. _A new multi-fiber model for low angular resolution diffusion MRI_. IEEE International Symposium on Biomedical Imaging, 2012.
 10. Aymeric Stamm, Olivier Commowick, Patrick Pérez, Christian Barillot. _Fast Identification of Optimal Fascicle Configurations from Standard Clinical Diffusion MRI Using Akaike Information Criterion_. IEEE International Symposium on Biomedical Imaging, 2014.
+11. Renaud Hédouin, Olivier Commowick, Aymeric Stamm, Christian Barillot. _Interpolation and Averaging of Multi-Compartment Model Images_, 18th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 354-362, 2015.
