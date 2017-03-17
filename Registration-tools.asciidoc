@@ -16,6 +16,12 @@ Non linear registration of anatomical images (`animaDenseSVFBMRegistration`) sha
 
 Non linear DTI registration (`animaDenseTensorSVFBMRegistration`) implements the same algorithms as in scalar images registration with finite strain tensor reorientation. Parameters are the same except the similarity metrics which implement those proposed in [4] (tensor oriented generalized correlation). Note that the block variance may be much smaller for tensors and it is advised to set the minimal variance (-s) to 0 by default.
 
+## EPI Eddy current distortion correction
+
+ANIMA includes a simple, yet experimental, tool for Eddy current distortion correction `animaEddyCurrentCorrection`. It performs by registering linearly then non linearly each sub-volume of the EPI series to the first sub-volume. Each non linear transformation is computed only in the phase encoding direction as suggested by other publications. Please note that the Eddy current distortion correction tool does not include susceptibility distortion correction that is accounted for by the distortion correction tool in the next section.
+
+**Example:** `animaEddyCurrentCorrection -i DiffVolume4D.nrrd -o DiffVolume_Corrected.nrrd -d 1` will perform Eddy current distortion correction on DiffVolume4D.nrrd in the direction specified by -d (-d 1 denotes the Y direction in voxel coordinates).
+
 ## EPI distortion correction
 
 ANIMA proposes two tools for EPI distortion correction of images: 
@@ -43,7 +49,7 @@ In addition to traditional registration, we provide tools to compute and use the
 - `animaSymmetryPlane -i B.nii.gz -o B_realign.nii.gz --out-realign-trsf B_sym.txt`: realigns B on its symmetry plane
 - `animaSymmetryConstrainedRegistration -r A.nii.gz -m B.nii.gz --ref-sym A_sym.txt --moving-sym B_sym.txt -F -o B_on_A.nii.gz -O B_on_A_rig.txt`: uses both transformations as inputs to make a constrained registration of A and B. The output transformation brings the original B on the original A with a rigid transformation. The -F option activates a faster constrained registration but which may lose a little accuracy (see [8]).
 
-## Transformation tools (applying transformations, arithmetic, jacobian)
+## Transformation tools (applying, arithmetic, jacobian)
 
 ### EPI distortion correction
 
