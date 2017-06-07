@@ -75,7 +75,7 @@ In all ANIMA tools, the ODFs are represented in the real spherical harmonics bas
 
 ## Tractography
 
-AINMA implements tractography based on the two yet supported models: DTI and ODFs. It can be further divided into two classes of tractography methods: deteerministic and probabilistic.
+ANIMA implements tractography based on the two yet supported models: DTI and ODFs. It can be further divided into two classes of tractography methods: deteerministic and probabilistic.
 
 ### Deterministic tractography
 
