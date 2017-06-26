@@ -81,6 +81,10 @@ We provide a tool named `animaLinearTransformArithmetic` to compose and perform 
 
 **Example:** `animaLinearTransformArithmetic -i transform.txt -a addedTransform.txt -o outputTransform.txt` performs the log-Euclidean addition of the two linear input transformations (in the ITK format) in the log-Euclidean framework.
 
+### Dense field transformations arithmetic
+
+We provide a tool named `animaDenseTransformArithmetic` to compose and perform log-Euclidean operations on dense field (diffeomorphic) transformations as proposed by Arisgny et al. [11]. The tool proposes regular composition or BCH approximation to the composition of SVFs in the log-Euclidean framework (-c). It can also take the exponential of an SVF, dense diffeomorphism logarithm is the only operation not implemented yet.
+
 # References
 
 1. Olivier Commowick, Nicolas Wiest-Daesslé, Sylvain Prima. _Block-Matching Strategies for Rigid Registration of Multimodal Medical Images_. 9th IEEE International Symposium on Biomedical Imaging (ISBI), pp. 700-703, 2012.
@@ -92,4 +96,5 @@ We provide a tool named `animaLinearTransformArithmetic` to compose and perform 
 7. S. Prima, S. Ourselin, N. Ayache. _Computation of the Mid-Sagittal Plane in 3D Brain Images_. IEEE Transactions on Medical Imaging, 21(2):122-138, February 2002.
 8. Sylvain Prima, Olivier Commowick. _Multimodal rigid-body registration of 3D brain images using bilateral symmetry_. Medical Imaging: Image Processing, SPIE, 8669, pp.866911, 2013.
 9. V. Arsigny, O. Commowick, N. Ayache, X. Pennec. _A Fast and Log-Euclidean Polyaffine Framework for Locally Linear Registration_. Journal of Mathematical Imaging and Vision, 33(2):222-238, February 2009.
-10. Renaud Hédouin, Olivier Commowick, Aymeric Stamm, Christian Barillot. Interpolation and Averaging of Multi-Compartment Model Images, 18th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 354-362, 2015.
+10. Renaud Hédouin, Olivier Commowick, Aymeric Stamm, Christian Barillot. _Interpolation and Averaging of Multi-Compartment Model Images_, 18th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 354-362, 2015.
+11. V. Arsigny, O. Commowick, X. Pennec, N. Ayache. _A Log-Euclidean Framework for Statistics on Diffeomorphisms_, 9th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 924-931, 2006.
