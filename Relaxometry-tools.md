@@ -13,7 +13,7 @@ We include two ways to estimate T2 relaxation times from T2 relaxometry sequence
 
 ## MRI simulation
 
-Several MR simulation tools are included in ANIMA, which simulate sequences from relaxation time maps. All of them are described in detail [here](https://www.irisa.fr/visages/_media/public_data/mr_simulation_guide.pdf). 
+Several MR simulation tools are included in ANIMA, which simulate sequences from relaxation time maps. All of them are described in detail [here](https://team.inria.fr/visages/files/2017/08/mr_simulation_guide.pdf). 
 
 # References
 
