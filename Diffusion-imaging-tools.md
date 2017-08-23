@@ -54,9 +54,9 @@ DTI estimation is performed using two tools in ANIMA, implementing basic matrix-
 
 These tools implement Arsigny et al. log and exponential maps on tensors:
 
-`animaLogTensors` computes the log map of tensors. The -S option switches between the vector representation and matrix representation of the log (\sqrt{2} scaling factor on non diagonal terms).
+`animaLogTensors` computes the log map of tensors. The -S option switches between the vector representation and matrix representation of the log (![sqrt(2)](http://mathurl.com/cf6rmq.png) scaling factor on non diagonal terms).
 
-`animaExpTensors` computes the exponential map of log-vectors. The -S option is the equivalent of the one in `animaLogTensors`: it divides non diagonal values by \sqrt{2}.
+`animaExpTensors` computes the exponential map of log-vectors. The -S option is the equivalent of the one in `animaLogTensors`: it divides non diagonal values by ![sqrt(2)](http://mathurl.com/cf6rmq.png).
 
 ## ODF estimation and processing
 
