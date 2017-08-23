@@ -1,18 +1,9 @@
 ## Noise generation
 
-### Gaussian noise
-
-`animaGaussianNoiseGenerator` adds Gaussian noise to a scalar image with zero mean and user specified variance (in percents of a reference value or of the average signal).
+`animaNoiseGenerator` adds Gaussian or Rician noise to a scalar image at a user specified SNR (an external reference input image is necessary to compute the average reference signal value). The -n may be used to output multiple samples of noisy images from the input.
 
 **Example:**
-`animaGaussianNoiseGenerator -i Image.nii.gz -o OutImage.nii.gz -v 0.1` adds 10% of Gaussian white noise (relative to the average signal) to Image.nii.gz.
-
-### Rician and non-central Chi noise
-
-`animaNonCentralChiNoiseGenerator` adds non-central Chi noise to a scalar image with a user specified number of coils. Using 1 as the number of coils will add Rician noise. 
-
-**Example:**
-`animaNonCentralChiNoiseGenerator -i Image.nii.gz -o OutImage.nii.gz -c 1 -s 0.1` adds Rician noise (standard deviation of 10% relative to the average signal) to Image.nii.gz.
+`animaNoiseGenerator -i Image.nii.gz -o OutImage.nii.gz -G -n 10 -r refSignalImage.nii.gz` adds Gaussian noise (relative to the average signal computed from refSignalImage.nii.gz) to Image.nii.gz. It will provide as outputs 10 images named OutputImage_??.nii.gz
 
 ## NL-Means Denoising
 
