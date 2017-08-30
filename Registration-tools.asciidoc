@@ -14,7 +14,11 @@ Non linear registration of anatomical images (`animaDenseSVFBMRegistration`) sha
 
 ## Non linear DTI registration
 
-Non linear DTI registration (`animaDenseTensorSVFBMRegistration`) implements the same algorithms as in scalar images registration with finite strain tensor reorientation. Parameters are the same except the similarity metrics which implement those proposed in [4] (tensor oriented generalized correlation). Note that the block variance may be much smaller for tensors and it is advised to set the minimal variance (-s) to 0 by default.
+Non linear DTI registration (`animaDenseTensorSVFBMRegistration`) implements the same algorithms as in scalar images registration with finite strain tensor reorientation or preservation of principal direction (PPD). Parameters are the same except the similarity metrics which implement those proposed in [4] (tensor oriented generalized correlation). Note that the block variance may be much smaller for tensors and it is advised to set the minimal variance (-s) to 0 by default.
+
+## Non linear MCM registration
+
+Non linear MCM (multi-compartment models) registration (`animaDenseMCMSVFBMRegistration`) implements the same algorithms as in scalar images registration with finite strain tensor reorientation or preservation of principal direction (PPD). Parameters are the same except similarity metrics which implement those proposed in [12] (MCM SSD and correlation surrogate). As for tensors the block variance may be much smaller than for scalar images and it is advised to set the minimal variance (-s) to 0 by default.
 
 ## EPI Eddy current distortion correction
 
