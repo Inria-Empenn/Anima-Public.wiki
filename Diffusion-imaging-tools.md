@@ -15,7 +15,7 @@ The `animaMCMEstimator` tool provides an implementation of MCM estimation from D
 
 More options of this tool are available in the documentation of `animaMCMEstimator`. Interestingly the number of random restarts has a large influence on computation time (but also on precision). We fix it by default to 6 but getting to smaller values will make the estimation faster.
 
-The output file format is the MCM format that may be read by [medInria](http://med.inria.fr) in its nightly builds. The format is an XML file linking to individual compartment images and weights.
+The output file format is the MCM format that may be read by [medInria](http://med.inria.fr) from version 3.0. The format is an XML file linking to individual compartment images and weights.
 
 ### MCM model averaging
 
