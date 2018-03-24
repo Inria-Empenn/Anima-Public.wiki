@@ -4,7 +4,7 @@ This section describes only the core estimation and tractography features of ANI
 
 ## Multiple compartment models
 
-As of version 2.0, Anima provides tools for the estimation and processing of multi-compartment models. So far, we have implemented results of our research from papers on estimation and model averaging of MCM. More works on tractography are to come in future releases.
+From version 2.0, Anima provides tools for the estimation and processing of multi-compartment models. So far, we have implemented results of our research from papers on estimation and model averaging of MCM. More works on tractography are to come in future releases.
 
 ### MCM estimation
 
@@ -16,6 +16,31 @@ The `animaMCMEstimator` tool provides an implementation of MCM estimation from D
 More options of this tool are available in the documentation of `animaMCMEstimator`. Interestingly the number of random restarts has a large influence on computation time (but also on precision). We fix it by default to 6 but getting to smaller values will make the estimation faster.
 
 The output file format is the MCM format that may be read by [medInria](http://med.inria.fr) from version 3.0. The format is an XML file linking to individual compartment images and weights.
+
+**Example:**
+This .mcm file references image files describing each compartment (together with a flag for its type). In addition, it references a vector image containing for each voxel the respective weights of each compartment.
+
+```
+<?xml version="1.0"?>
+<Model>
+<Weights>testing/testing_weights.nrrd</Weights>
+<Compartment>
+<Type>FreeWater</Type>
+<FileName>testing/testing_0.nrrd</FileName>
+</Compartment>
+<Compartment>
+<Type>IRWater</Type>
+<FileName>testing/testing_1.nrrd</FileName>
+</Compartment>
+<Compartment>
+<Type>Tensor</Type>
+<FileName>testing/testing_2.nrrd</FileName>
+</Compartment>
+<Compartment>
+<Type>Tensor</Type>
+<FileName>testing/testing_3.nrrd</FileName>
+</Compartment>
+```
 
 ### MCM model averaging
 
@@ -48,7 +73,7 @@ DTI estimation is performed using two tools in ANIMA, implementing basic matrix-
 
 ### DTI scalar maps
 
-`animaComputeDTIScalarMaps` computes the usual fractional anisotropy (FA) and apparent diffusivity coefficient (ADC) maps from a tensor image. ADC map output is required, FA is optional.
+`animaComputeDTIScalarMaps` computes the usual fractional anisotropy (FA), apparent diffusivity coefficient (ADC), axial (AD) and radial diffusivity (RD) maps from a tensor image.
 
 ### Log-Euclidean tools
 
