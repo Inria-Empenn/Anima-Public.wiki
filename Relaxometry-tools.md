@@ -26,7 +26,7 @@ Several MR simulation tools are included in ANIMA, which simulate sequences from
 
 1. Deoni, S. _High-resolution T1 mapping of the brain at 3T with driven equilibrium single pulse observation of T1 with high-speed incorporation of RF field inhomogeneities (DESPOT1-HIFI)_. J Magn Reson Imaging 26(4):1106–1111, 2007.
 2. Kelvin J Layton, Mark Morelande, David Wright, Peter M Farrell, Bill Moran, Leigh Johnston. _Modelling and estimation of multicomponent T2 distributions_. IEEE transactions on medical imaging, 32(8):1423–34, 2013.
-3. 
-4. 
+3. Sudhanya Chatterjee, Olivier Commowick, Onur Afacan, Simon K. Warfield, Christian Barillot. _Multi-Compartment Model of Brain Tissues from T2 Relaxometry MRI Using Gamma Distribution_. Accepted for publication at ISBI 2018, in press.
+4. Sudhanya Chatterjee, Olivier Commowick, Simon K. Warfield, Christian Barillot. _Multi-Compartment T2 Relaxometry Model Using Gamma Distribution Representations: A Framework for Quantitative Estimation of Brain Tissue Microstructures_. ISMRM 2017.
 5. Prasloski et al. _Applications of stimulated echo correction to multicomponent T2 analysis_. MRM, 67(6):1803-1814, 2012.
 6. Yoo et al. _Non-local spatial regularization of MRI T2 relaxa- tion images for myelin water quantification_. MICCAI, pp 614-621, 2013.
