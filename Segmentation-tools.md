@@ -25,6 +25,10 @@ We provide a set of basic tools related to segmentation that can be used easily.
 
 `animaMaskImage` simply takes an image and a binary mask and applies the mask to the input image.
 
+### Isosurface extraction
+
+`animaIsosurface` takes as an input image and extracts its isosurface at the level given by the -t option. Decimation and smoothing of the resulting surface can also be controlled.
+
 ## Graph cut segmentation
 
 We provide an implementation of Lecoeur et al. graph cut segmentation algorithm [1], using the spectral gradient for multimodal images. It is implemented in the `animaGraphCut` tool.
