@@ -100,7 +100,7 @@ In all ANIMA tools, the ODFs are represented in the real spherical harmonics bas
 
 ## Tractography
 
-ANIMA implements tractography based on the two yet supported models: DTI and ODFs. It can be further divided into two classes of tractography methods: deteerministic and probabilistic.
+ANIMA implements tractography based on the three supported models: DTI, ODFs and MCM. It can be further divided into two classes of tractography methods: deteerministic and probabilistic. All algorithms output fibers either in .vtk, .vtp (VTK format) or .fds (a meta-fibers format that can easily be read by [medInria](http://med.inria.fr)).
 
 ### Deterministic tractography
 
@@ -119,6 +119,15 @@ Probabilistic tractography tools implement for MCM, ODF and DTI our multi-modal 
 `animaODFProbabilisticTractography` implements the filter for ODF tractography.
 
 `animaMCMProbabilisticTractography` implements the filter for multi-compartment models tractography.
+
+### Tractography tools
+
+`animaFibersApplyTransformSerie` works in the same way as resampler tools provided on the [registration page](https://github.com/Inria-Visages/Anima-Public/wiki/Registration-tools) excepts that it applies a series of transformations to a set of fibers. Please refer to that section for more details.
+
+`animaFibersFilterer` uses a regions of interest (labeled) image to filter a set of fibers. The ROI image is a label image provided with the option -r. The -t and -f options can be given multiple times and are used to tell which labels a single fiber should go through (-t) and which labels should not be touched (-f).
+
+**Example:**
+`animaFibersFilterer -i fibers.fds -o filtered_fibers.fds -r roi_image.nrrd -t 1 -t 2 -f 3` filters the input fibers telling each fiber can be kept if it touches labels 1 and 2, but not 3.
 
 # References
 
