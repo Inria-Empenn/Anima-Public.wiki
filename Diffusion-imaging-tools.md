@@ -8,7 +8,7 @@ From version 2.0, Anima provides tools for the estimation and processing of mult
 
 ### MCM estimation
 
-The `animaMCMEstimator` tool provides an implementation of MCM estimation from DWI data, following the maximum likelihood method described in [8]. It provides in its public version tools to estimate models including isotropic compartments (free water, isotropic restricted water, dot compartment, and directional compartments (stick, zeppelin, tensor). The binary release also allows for the estimation of the DDI compartment model [9]. 
+The `animaMCMEstimator` tool provides an implementation of MCM estimation from DWI data, following the maximum likelihood method described in [8]. It provides in its public version tools to estimate models including isotropic compartments (free water, isotropic restricted water, dot compartment, and directional compartments (stick, zeppelin, tensor, NODDI [12]). The binary release also allows for the estimation of the DDI compartment model [9]. 
 
 **Example:**
 `animaMCMEstimator -i DWI.nii.gz -o MCM_n2.mcm -O MCM_n2_b0.nrrd -g DWI.bvec -b DWI.bval -n 2 -c 3 -F -R --optimizer levenberg --ml-mode 2` estimates a multi-compartment model with two components (-n 2), each anisotropic component being a tensor (-c 3), a free water compartment (-F) and an isotropic restricted water compartment (-R), using the variable projection method (--ml-mode 2) and the Levenberg Marquardt algorithm. 
@@ -142,3 +142,4 @@ Probabilistic tractography tools implement for MCM, ODF and DTI our multi-modal 
 9. Aymeric Stamm, Patrick Pérez, Christian Barillot. _A new multi-fiber model for low angular resolution diffusion MRI_. IEEE International Symposium on Biomedical Imaging, 2012.
 10. Aymeric Stamm, Olivier Commowick, Patrick Pérez, Christian Barillot. _Fast Identification of Optimal Fascicle Configurations from Standard Clinical Diffusion MRI Using Akaike Information Criterion_. IEEE International Symposium on Biomedical Imaging, 2014.
 11. Renaud Hédouin, Olivier Commowick, Aymeric Stamm, Christian Barillot. _Interpolation and Averaging of Multi-Compartment Model Images_, 18th International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 354-362, 2015.
+12. Hui Zhang, Torben Schneider, Claudia A. Wheeler-Kingshott, Daniel C. Alexander. _NODDI: Practical in vivo neurite orientation dispersion and density imaging of the human brain_, NeuroImage, 61:4, 1000-1016, 2012.
