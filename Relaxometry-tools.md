@@ -15,7 +15,8 @@ We include two ways to estimate T2 relaxation times from T2 relaxometry sequence
 
 We provide from ANIMA 3.0 new tools for multi-compartment T2 and myelin water fraction estimation. We also provide implementations of previous methods from the literature on multi-peak T2 estimation. While this second approach is appealing, we find it more stable to use multi-compartment T2 estimation rather than multi-peak and rather provide those for comparison purposes.
 
-- `animaGammaMixtureT2RelaxometryEstimation` implements variable projection estimation of the parameters and weights of three T2 Gamma distributions using two different modes (toggled by the -C option) [3,4]: only middle T2 compartment mean estimation or all class mean parameters estimation. In both cases, all weights are deduced from the estimated parameters using variable back-projection
+- `animaGammaMixtureT2RelaxometryEstimation` implements variable projection estimation of the parameters and weights of three T2 Gamma distributions using two different modes (toggled by the -C option) [3,4]: only middle T2 compartment mean estimation or all class mean parameters estimation. In both cases, all weights are deduced from the estimated parameters using variable projection
+- `animaGMMT2RelaxometryEstimation` implements, for robustness to clinical acquisitions, a fixed parameter estimation of a Gaussian T2 mixture [7]. In this implementation, only the weights of the three T2 compartments are estimated, their PDFs being fixed according to prior knowledge on the tissues.
 - `animaMultiT2RelaxometryEstimation` provides an implementation of several methods of the literature for multi-peak T2 estimation [2,5,6]. It provides several types of regularization: Tikhonov or non local regularization. Again these methods make the deduction of myelin water fraction more difficult and quite sensitive to the regularization.
 
 ## MRI simulation
@@ -30,3 +31,4 @@ Several MR simulation tools are included in ANIMA, which simulate sequences from
 4. Sudhanya Chatterjee, Olivier Commowick, Simon K. Warfield, Christian Barillot. _Multi-Compartment T2 Relaxometry Model Using Gamma Distribution Representations: A Framework for Quantitative Estimation of Brain Tissue Microstructures_. ISMRM 2017.
 5. Prasloski et al. _Applications of stimulated echo correction to multicomponent T2 analysis_. MRM, 67(6):1803-1814, 2012.
 6. Yoo et al. _Non-local spatial regularization of MRI T2 relaxa- tion images for myelin water quantification_. MICCAI, pp 614-621, 2013.
+7. S. Chatterjee, O. Commowick, O. Afacan, B. Combes, A. Kerbrat, S.K. Warfield, C. Barillot. _A 3-year follo-up study of enhancing and non enhancing multiple sclerosis lesions in MS patients with clinically isolated syndrom using a multi-compartment T2 relaxometry model_, ISMRM, 2018.
