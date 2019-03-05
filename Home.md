@@ -2,7 +2,7 @@
 
 ## Introduction
 
-ANIMA provides a set of software tools contributed by and coming from the research works from the [VISAGES research team](https://www.irisa.fr/visages). 
+ANIMA provides a set of software tools contributed by and coming from the research works from the [Empenn research team](https://team.inria.fr/empenn). 
 
 ## Documentation
 
