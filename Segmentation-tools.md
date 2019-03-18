@@ -50,8 +50,21 @@ We provide an implementation of one of the multiple sclerosis (MS) segmentation 
 * --out-gm : output GM map
 * --out-wm : output WM map
 
+## Segmentation validation tools
+
+We now provide tools that were used for the validation of the [MS segmentation challenge](http://go.nature.com/2SW1DhA) held in 2016 and that can be used for other tasks as well.
+
+### Detected components
+
+`animaDetectedComponents` provides an evaluation tool that counts the number of connected components in a reference binary segmentation that are actually detected by a test segmentation. This does not mean that the components are very well segmented but rather that the test segmentation detect sufficiently the components. The output is a CSV file detailing for the reference image the number of connected components, their sizes and if they were detected by the test segmentation.
+
+### Segmentation performance analyzer
+
+`animaSegPerfAnalyzer` includes all metrics that were computed for the MS segmentation challenge at MICCAI in 2016. This tool was used to compute the results available as supplementary material [here](https://doi.org/10.5281/zenodo.1307652). Please refer to our article [4] for more details on the measures.
+
 # References
 
 1. Jérémy Lecoeur, Sean Patrick Morrissey, Jean-Christophe Ferré, Douglas Arnold, D. Louis Collins, Christian Barillot. _Multiple Sclerosis Lesions Segmentation using Spectral Gradient and Graph Cuts_. Medical Image Analysis on Multiple Sclerosis (validation and methodological issues), MICCAI workshop, 2008.
 2. Daniel García-Lorenzo, Sylvain Prima, Douglas Arnold, Louis Collins, Christian Barillot. _Trimmed-likelihood estimation for focal lesions and tissue segmentation in multisequence MRI for multiple sclerosis_. IEEE Transactions on Medical Imaging, 30 (8), pp.1455-67, 2011.
 3. Daniel García-Lorenzo, Jérémy Lecoeur, Douglas Arnold, D. Louis Collins, Christian Barillot. _Multiple Sclerosis lesion segmentation using an automatic multimodal Graph Cuts_. 12th International Conference on Medical Image Computing and Computer Assisted Intervention, LNCS 5762, pp.584-591, 2009.
+4. O. Commowick et al. _Objective Evaluation of Multiple Sclerosis Lesion Segmentation using a Data Management and Processing Infrastructure_. Scientific Reports, 8(1), 2018.
