@@ -22,6 +22,13 @@
 **Example:**
 `animaConcatenateImages -i Addon1.nii.gz -i Addon2.nii.gz -b Base.nii.gz -o Data.nii.gz` will concatenate Base, Addon1 and Addon2 into a single (N+1)D image on the last dimension.
 
+## Image resolution changer
+
+`animaImageResolutionChanger` provides a way to change the image resolution (in the sense voxel resolution in mm). It automatically recomputes the origin and adapted image size from the old and new resolutions.
+
+**Example:**
+`animaImageResolutionChanger -i Image.nrrd -o Image_Result.nrrd -x 2 -y 2 -z 2` resamples the input image so that its voxel resolution is 2x2x2 mm.
+
 ## Image vectorization
 
 `animaVectorizeImages` takes several ND scalar volumes and outputs a single ND vector image. It can also take a text file listing several volumes as the input.
