@@ -31,4 +31,4 @@ Several MR simulation tools are included in ANIMA, which simulate sequences from
 4. Sudhanya Chatterjee, Olivier Commowick, Simon K. Warfield, Christian Barillot. _Multi-Compartment T2 Relaxometry Model Using Gamma Distribution Representations: A Framework for Quantitative Estimation of Brain Tissue Microstructures_. ISMRM 2017.
 5. Prasloski et al. _Applications of stimulated echo correction to multicomponent T2 analysis_. MRM, 67(6):1803-1814, 2012.
 6. Yoo et al. _Non-local spatial regularization of MRI T2 relaxa- tion images for myelin water quantification_. MICCAI, pp 614-621, 2013.
-7. S. Chatterjee, O. Commowick, O. Afacan, B. Combes, A. Kerbrat, S.K. Warfield, C. Barillot. _A 3-year follo-up study of enhancing and non enhancing multiple sclerosis lesions in MS patients with clinically isolated syndrom using a multi-compartment T2 relaxometry model_, ISMRM, 2018.
+7. S. Chatterjee, O. Commowick, O. Afacan, B. Combes, A. Kerbrat, S.K. Warfield, C. Barillot. _A 3-year follow-up study of enhancing and non enhancing multiple sclerosis lesions in MS patients with clinically isolated syndrom using a multi-compartment T2 relaxometry model_, ISMRM, 2018.
