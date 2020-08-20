@@ -1,4 +1,4 @@
-**Warning: ** This wiki is now deprecated as we have moved the documentation to read-the-docs. Please refer to [anima.rtfd.io](https://anima.rtfd.io) for the latest documentation.
+**Warning: This wiki is now deprecated as we have moved the documentation to read-the-docs. Please refer to [anima.rtfd.io](https://anima.rtfd.io) for the latest documentation.**
 
 # ANIMA: open-source software for medical image processing
 
